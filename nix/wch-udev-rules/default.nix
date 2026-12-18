@@ -1,5 +1,4 @@
-{ writeTextFile }:
-
+{writeTextFile}:
 writeTextFile {
   name = "wch.rules";
   destination = "/lib/udev/rules.d/50-wch.rules";

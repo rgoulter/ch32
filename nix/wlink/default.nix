@@ -1,5 +1,10 @@
-{ lib, fetchFromGitHub, rustPlatform, pkg-config, udev }:
-
+{
+  lib,
+  fetchFromGitHub,
+  rustPlatform,
+  pkg-config,
+  udev,
+}:
 rustPlatform.buildRustPackage rec {
   pname = "wlink";
   version = "git";

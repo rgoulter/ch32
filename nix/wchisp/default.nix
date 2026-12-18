@@ -1,5 +1,10 @@
-{ lib, fetchFromGitHub, rustPlatform, pkg-config, libusb1 }:
-
+{
+  lib,
+  fetchFromGitHub,
+  rustPlatform,
+  pkg-config,
+  libusb1,
+}:
 rustPlatform.buildRustPackage rec {
   pname = "wchisp";
   version = "git";

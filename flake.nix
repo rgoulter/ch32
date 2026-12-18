@@ -55,28 +55,30 @@
 
           imports = [./devenv.nix];
 
-          packages = (with pkgs; [
-            cmake
-            ninja
-          ]) ++ (with self'.packages; [
-            mrs-openocd
-            mrs-riscv-embedded-gcc
-            mrs-riscv-embedded-gcc12
-            wchisp
-            wlink
-          ]);
+          packages =
+            (with pkgs; [
+              cmake
+              ninja
+            ])
+            ++ (with self'.packages; [
+              mrs-openocd
+              mrs-riscv-embedded-gcc
+              mrs-riscv-embedded-gcc12
+              wchisp
+              wlink
+            ]);
         };
 
         packages = let
           mrs-toolchain = pkgs.callPackage ./nix/mrs-toolchain {};
         in {
           mrs-openocd = mrs-toolchain.openocd;
-          mrs-riscv-embedded-gcc  = mrs-toolchain.riscv-embedded-gcc;
-          mrs-riscv-embedded-gcc12  = mrs-toolchain.riscv-embedded-gcc12;
+          mrs-riscv-embedded-gcc = mrs-toolchain.riscv-embedded-gcc;
+          mrs-riscv-embedded-gcc12 = mrs-toolchain.riscv-embedded-gcc12;
           wch-udev-rules = pkgs.callPackage ./nix/wch-udev-rules {};
           wchisp = pkgs.callPackage ./nix/wchisp {};
           wlink = pkgs.callPackage ./nix/wlink {};
-          xpack-riscv-none-elf-gcc  = pkgs.callPackage ./nix/xpack-riscv-none-elf-gcc { inherit system; };
+          xpack-riscv-none-elf-gcc = pkgs.callPackage ./nix/xpack-riscv-none-elf-gcc {inherit system;};
         };
 
         treefmt = import ./treefmt.nix;
