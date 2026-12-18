@@ -1,15 +1,15 @@
 args @ {
   lib,
   stdenv,
-  fetchurl,
+  requireFile,
   autoPatchelfHook,
   hidapi,
   libjaylink,
   libusb1,
-  mrs_toolchain_version ? "1.90",
-  mrs_toolchain_hash ? "sha256-PO7uddJg0L2Ugv7CYLpIyRKAiE+8oXU0nG3NAdYse6g=",
+  mrs_toolchain_version ? "2.4.0",
+  mrs_toolchain_hash ? "sha256-H65ZPSfiRGbxfC3w/QD3RhQ/WH/jPpEqeONRQv74Km0=",
 }: {
-  openocd = (import ./base.nix {mrs_toolchain_dir = "OpenOCD";}) args;
-  riscv-embedded-gcc = (import ./base.nix {mrs_toolchain_dir = "RISC-V_Embedded_GCC";}) args;
-  riscv-embedded-gcc12 = (import ./base.nix {mrs_toolchain_dir = "RISC-V_Embedded_GCC12";}) args;
+  openocd = (import ./base.nix {mrs_toolchain_dir = "OpenOCD/OpenOCD";}) args;
+  riscv-embedded-gcc = (import ./base.nix {mrs_toolchain_dir = "Toolchain/RISC-V Embedded GCC";}) args;
+  riscv-embedded-gcc12 = (import ./base.nix {mrs_toolchain_dir = "Toolchain/RISC-V Embedded GCC12";}) args;
 }
