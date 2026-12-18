@@ -13,8 +13,8 @@ rustPlatform.buildRustPackage rec {
   src = fetchFromGitHub {
     owner = "ch32-rs";
     repo = pname;
-    rev = "c47962d214fe3d44b47d8be989eb94990ac4081f";
-    hash = "sha256-Bd51ztuhp1HiW8Edq8bGjRvXfr/zlYsanKqJxj2ujk8=";
+    rev = "f51b1ce729d1b3e85e3756ce41c1fb29f1a39dd8";
+    hash = "sha256-I9ENwExUbjFYS0CXu8qjLj8zPjsu35OQazC4K2Hv59Y=";
   };
-  cargoHash = "sha256-VC8wiMdg7BnE92m57pKSrtv7vmbRNwV1yyy3f+1e+cY=";
+  cargoHash = "sha256-8EujHNXzvRf1lEdhRMlYuEr10+7yTb/MOTM0C9IgPg0=";
 }
